@@ -1,0 +1,54 @@
+import { useRouteHelmet } from "@/hooks/useRouteHelmet";
+import { cn } from "@/lib/utils";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
+import Breadcrumbs from "../Breadcrumbs";
+import { Button } from "../ui/button";
+import Sidebar from "./Sidebar";
+import TopBar from "./Topbar";
+
+interface MainLayoutProps {
+  children: React.ReactNode;
+}
+
+const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  useRouteHelmet();
+
+  return (
+    <div className="flex min-h-screen">
+      <aside
+        className={cn(
+          "sidebar-container hidden md:block transition-all duration-300 relative",
+          isSidebarCollapsed ? "w-20" : "w-71"
+        )}
+      >
+        <Sidebar isCollapsed={isSidebarCollapsed} />
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+          className="absolute top-20 -right-3 bg-white border border-gray-200 shadow-md hover:bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center z-50 p-0"
+          title={isSidebarCollapsed ? "Mở Menu" : "Thu nhỏ Menu"}
+        >
+          {isSidebarCollapsed ? (
+            <ChevronRight size={20} />
+          ) : (
+            <ChevronLeft size={20} />
+          )}
+        </Button>
+      </aside>
+      <div className="flex-1 flex flex-col min-h-screen transition-all duration-300 bg-white">
+        <TopBar />
+        <div className="w-full px-8">{!isHome && <Breadcrumbs />}</div>
+        <main className="flex-1 px-4 ">{children}</main>
+      </div>
+    </div>
+  );
+};
+
+export default MainLayout;
