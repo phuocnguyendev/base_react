@@ -149,11 +149,36 @@ const LoginPage = () => {
               </div>
               <Button
                 type="submit"
-                className="w-full h-12 text-lg bg-green-500 hover:bg-green-600 text-white font-semibold mt-2 cursor-pointer"
                 disabled={loading}
+                className="
+    w-full h-12 text-lg
+    bg-gradient-to-r 
+    from-[#0033CC] 
+    to-[#4488FF]
+
+    hover:from-[#002BB3]
+    hover:to-[#3A7BFF]
+
+    active:from-[#002699]
+    active:to-[#336FE6]
+
+    text-white 
+    font-semibold
+    mt-2
+
+    shadow-[0_4px_15px_rgba(0,51,204,0.3)]
+    hover:shadow-[0_6px_18px_rgba(0,51,204,0.38)]
+    active:shadow-[0_2px_8px_rgba(0,51,204,0.32)]
+
+    transition-all
+    duration-200
+    disabled:opacity-60
+    disabled:cursor-not-allowed
+  "
               >
-                {loading ? "Đang đăng nhập..." : "Đăng nhập"}
+                {loading ? "Đang đăng nhập..." : "Đăng nhập ngay"}
               </Button>
+
               <Button
                 type="button"
                 variant="outline"
